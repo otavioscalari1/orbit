@@ -3,6 +3,7 @@ import type { CalendarEvent, CalendarEventInput } from './events'
 import type { DueFlashcard, FlashcardSummary, Grade } from './flashcards'
 import type { ResumeContent } from './resume'
 import type { ClassItem, TimeWindow } from './schedule'
+import type { SolarSystem } from './solarSystem'
 import type { Video, VideoFolder } from './videos'
 
 // Faz uma requisição para o backend. Se der erro, lança a mensagem que o servidor mandou.
@@ -107,4 +108,7 @@ export const api = {
   uploadResumePhoto: (photo: Blob) =>
     request<void>('/resume/photo', { method: 'PUT', headers: { 'Content-Type': photo.type }, body: photo }),
   deleteResumePhoto: () => request<void>('/resume/photo', { method: 'DELETE' }),
+
+  // Sistema solar do semestre
+  getSolarSystem: () => request<SolarSystem>('/solar-system'),
 }

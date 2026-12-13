@@ -78,6 +78,12 @@ O Vite repassa toda requisição `/api/*` do frontend para o backend (proxy em `
     - O backend aceita campos vazios, porque o currículo é salvo aos poucos. O que é obrigatório para baixar fica em `client/src/lib/resume.ts`.
     - O PDF é gerado no navegador (`client/src/lib/resumePdf.ts`) com o texto escrito direto no arquivo, não como imagem, para continuar selecionável.
     - O PDF e a prévia em tempo real usam o mesmo cálculo de posições (`client/src/lib/resumeLayout.ts`). Mudanças no visual do currículo são feitas lá.
+  - `GET /api/solar-system` (Sistema solar do semestre, só leitura):
+    - Não existe tabela de matérias. A ligação é feita pelo nome, em `server/src/lib/solarSystem.ts`, sem migration: aulas com o mesmo nome formam uma matéria. "Estágio" não vira planeta.
+    - Um evento conta como prova se o título tiver uma palavra como "prova", "P1", "trabalho" ou "apresentação". Ele pertence à matéria se citar todas as palavras do nome dela. Abreviações valem ("Eng." = "Engenharia").
+    - Um flashcard pertence à matéria citada no nome da pasta do vídeo ou, se a pasta não ajudar, no título do vídeo. Os criados à mão ainda não têm matéria e ficam fora do domínio.
+    - Domínio de um flashcard: intervalo de revisão ÷ 21 dias, no máximo 1. Nunca revisado vale 0 e atrasado vale metade.
+    - A resposta informa em `unlinked` quantas provas e flashcards não foram ligados a nenhuma matéria, e a tela mostra isso ao usuário.
 - **Validação:** o backend sempre valida a entrada, mesmo que o frontend já valide, e responde `400` com `{ error: "mensagem em português" }`.
 
 ## Migrations do banco
@@ -128,6 +134,7 @@ COMMIT;
 - **Títulos de destaque**: grandes, em negrito e com letras juntas (`tracking-[-0.02em]`).
 - **Rótulos técnicos**: `font-mono`, maiúsculos, com um `•` na cor `brand` na frente (ex.: "• ORBIT").
 - **Saturno de fundo** (`client/src/components/SaturnBackground.tsx`): fundo da Home, realista, grande e cortado pela borda da tela, em tons de azul do tema e parado. É desenhado com WebGL, sem imagem e sem biblioteca. A Home não tem rolagem.
+- **Sistema solar** (`client/src/pages/solar/SolarScene.tsx`): aba própria, desenhada em SVG. O Sol é o dia de hoje e cada matéria é um planeta na cor da aula. A distância até o Sol mostra os dias até a prova, em escala logarítmica, o brilho mostra o domínio dos flashcards e o tamanho mostra as horas de aula por semana. Os cálculos ficam em `client/src/lib/solarSystem.ts`. A lista ao lado repete os dados em texto. Os planetas param sob o mouse e com `prefers-reduced-motion`.
 - **Logo**: "orbit" todo em minúsculo, "or" branco e "bit" na cor `brand`. O "o" tem um anel de Saturno inclinado a 45°, com a metade de trás atrás da letra e a da frente por cima. Componente: `client/src/components/Logo.tsx`.
 - **Favicon**: o "o" com anel sobre um quadrado `ink` com cantos arredondados (`client/public/favicon.svg`).
 

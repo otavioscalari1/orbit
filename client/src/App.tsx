@@ -7,6 +7,7 @@ import { VideosPage } from './pages/videos/VideosPage'
 import { ReviewPage } from './pages/review/ReviewPage'
 import { ResumePage } from './pages/resume/ResumePage'
 import { CalendarPage } from './pages/calendar/CalendarPage'
+import { SolarSystemPage } from './pages/solar/SolarSystemPage'
 import { ClassesView } from './pages/calendar/ClassesView'
 import { MonthView } from './pages/calendar/MonthView'
 
@@ -16,6 +17,7 @@ function App() {
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="sistema-solar" element={<SolarSystemPage />} />
           <Route path="calendario" element={<CalendarPage />}>
             <Route index element={<MonthView />} />
             <Route path="aulas" element={<ClassesView />} />

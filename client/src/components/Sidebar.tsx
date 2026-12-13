@@ -1,4 +1,4 @@
-import { CalendarDays, Clapperboard, FileUser, House, Layers, Presentation, type LucideIcon } from 'lucide-react'
+import { CalendarDays, Clapperboard, FileUser, House, Layers, Orbit, Presentation, type LucideIcon } from 'lucide-react'
 import { NavLink } from 'react-router'
 
 type NavItem = {
@@ -18,7 +18,10 @@ type NavGroup = {
 const groups: NavGroup[] = [
   {
     title: 'Início',
-    items: [{ label: 'Home', to: '/', icon: House, end: true }],
+    items: [
+      { label: 'Home', to: '/', icon: House, end: true },
+      { label: 'Sistema solar', to: '/sistema-solar', icon: Orbit },
+    ],
   },
   {
     title: 'Rotina',

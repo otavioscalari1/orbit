@@ -7,6 +7,7 @@ import { flashcardsRouter } from './routes/flashcards.ts'
 import { eventsRouter } from './routes/events.ts'
 import { notesRouter } from './routes/notes.ts'
 import { resumeRouter } from './routes/resume.ts'
+import { solarSystemRouter } from './routes/solarSystem.ts'
 import { timeWindowRouter } from './routes/timeWindow.ts'
 import { videoFoldersRouter } from './routes/videoFolders.ts'
 import { videosRouter } from './routes/videos.ts'
@@ -36,6 +37,7 @@ app.use('/api/videos', videosRouter)
 app.use('/api/video-folders', videoFoldersRouter)
 app.use('/api/flashcards', flashcardsRouter)
 app.use('/api/resume', resumeRouter)
+app.use('/api/solar-system', solarSystemRouter)
 
 // Qualquer erro não tratado nas rotas cai aqui
 const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
